@@ -59,28 +59,28 @@ var _ = Describe("BuildLogsUrl", func() {
 			newTestJobRequest(),
 			newTestReview(),
 			awsIntegration,
-			"https://kibana.logit.io/s/42f4d2d5-e9ce-451f-8ffc-cdb25bd624f8/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T11:00:00Z',to:'2026-12-25T14:00:00Z'))&_a=(discover:(metadata:(indexPattern:'filebeat-2026.12.25',view:discover)))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))",
+			"https://kibana.logit.io/s/42f4d2d5-e9ce-451f-8ffc-cdb25bd624f8/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T11:00:00Z',to:'2026-12-25T14:00:00Z'))&_a=(discover:(columns:!(stream,message)),metadata:(indexPattern:'filebeat-*',view:discover))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))",
 		),
 		Entry(
 			"staging env",
 			newTestJobRequest(),
 			newTestReview(),
 			awsStaging,
-			"https://kibana.logit.io/s/b8a10798-a30e-4611-9393-8843d2339dd2/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T11:00:00Z',to:'2026-12-25T14:00:00Z'))&_a=(discover:(metadata:(indexPattern:'filebeat-2026.12.25',view:discover)))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))",
+			"https://kibana.logit.io/s/b8a10798-a30e-4611-9393-8843d2339dd2/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T11:00:00Z',to:'2026-12-25T14:00:00Z'))&_a=(discover:(columns:!(stream,message)),metadata:(indexPattern:'filebeat-*',view:discover))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))",
 		),
 		Entry(
 			"production env",
 			newTestJobRequest(),
 			newTestReview(),
 			awsProduction,
-			"https://kibana.logit.io/s/13d1a0b1-f54f-407b-a4e5-f53ba653fac3/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T11:00:00Z',to:'2026-12-25T14:00:00Z'))&_a=(discover:(metadata:(indexPattern:'filebeat-2026.12.25',view:discover)))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))",
+			"https://kibana.logit.io/s/13d1a0b1-f54f-407b-a4e5-f53ba653fac3/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T11:00:00Z',to:'2026-12-25T14:00:00Z'))&_a=(discover:(columns:!(stream,message)),metadata:(indexPattern:'filebeat-*',view:discover))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))",
 		),
 		Entry(
 			"bst adjusted creation time",
 			newTestJobRequest(),
 			newBstAdjustedJobRequestReview(),
 			awsIntegration,
-			"https://kibana.logit.io/s/42f4d2d5-e9ce-451f-8ffc-cdb25bd624f8/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T10:00:00Z',to:'2026-12-25T13:00:00Z'))&_a=(discover:(metadata:(indexPattern:'filebeat-2026.12.25',view:discover)))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))",
+			"https://kibana.logit.io/s/42f4d2d5-e9ce-451f-8ffc-cdb25bd624f8/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T10:00:00Z',to:'2026-12-25T13:00:00Z'))&_a=(discover:(columns:!(stream,message)),metadata:(indexPattern:'filebeat-*',view:discover))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))",
 		),
 		Entry(
 			"review not approved returns empty string",
@@ -103,7 +103,7 @@ var _ = Describe("buildParams", func() {
 	It("builds the url path for an approved review", func() {
 		got, err := buildParams(newTestJobRequest(), newTestReview())
 		Expect(err).NotTo(HaveOccurred())
-		Expect(got).To(Equal("/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T11:00:00Z',to:'2026-12-25T14:00:00Z'))&_a=(discover:(metadata:(indexPattern:'filebeat-2026.12.25',view:discover)))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))"))
+		Expect(got).To(Equal("/app/data-explorer/discover#?_g=(time:(from:'2026-12-25T11:00:00Z',to:'2026-12-25T14:00:00Z'))&_a=(discover:(columns:!(stream,message)),metadata:(indexPattern:'filebeat-*',view:discover))&_q=(query:(language:kuery,query:'kubernetes.job.name:%20test-job-name'))"))
 	})
 
 	It("returns an error for an unapproved review", func() {
@@ -131,11 +131,5 @@ var _ = Describe("buildTimeParamStr", func() {
 var _ = Describe("buildQueryParamStr", func() {
 	It("builds the query param for the job name", func() {
 		Expect(buildQueryParamStr("my-job")).To(Equal("&_q=(query:(language:kuery,query:'kubernetes.job.name:%20my-job'))"))
-	})
-})
-
-var _ = Describe("buildDiscoverParamStr", func() {
-	It("builds the discover param for the job date", func() {
-		Expect(buildDiscoverParamStr("2026.12.25")).To(Equal("&_a=(discover:(metadata:(indexPattern:'filebeat-2026.12.25',view:discover)))"))
 	})
 })
