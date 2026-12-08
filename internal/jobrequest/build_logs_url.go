@@ -74,5 +74,5 @@ func buildQueryParamStr(jobName string) string {
 }
 
 func buildDiscoverParamStr(jobDate string) string {
-	return fmt.Sprintf("&_a=(discover:(columns:!(stream,message),metadata:(indexPattern:'filebeat-%s',view:discover)))", jobDate)
+	return "&_a=(discover:(columns:!(stream,message)),metadata:(indexPattern:'filebeat-*',view:discover))"
 }
